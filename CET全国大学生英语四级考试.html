@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国教育考试网 - 成绩查询结果</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f7f8fa; margin: 0; display: flex; justify-content: center; }
+        .mobile-container { width: 100%; max-width: 414px; background: #fff; min-height: 100vh; }
+        .nav-header { background: #1a569d; color: white; padding: 15px; text-align: center; font-size: 16px; font-weight: bold; }
+        .sub-nav { background: #fff; padding: 8px 15px; border-bottom: 1px solid #eee; font-size: 13px; color: #666; }
+        #query-page { padding: 40px 20px; text-align: center; }
+        h2 { color: #1a569d; font-size: 18px; margin-bottom: 30px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 16px; }
+        .btn-blue { width: 100%; padding: 12px; background: #1a569d; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+
+        /* 成绩页样式 */
+        #result-page { display: none; padding-bottom: 30px; }
+        .title-blue { color: #1a569d; text-align: center; font-weight: bold; padding: 15px 0; font-size: 15px; }
+        .info-group { margin: 0 10px; border: 1px solid #e8ebee; border-radius: 8px; overflow: hidden; }
+        .info-row { display: flex; border-bottom: 1px solid #e8ebee; }
+        .label { width: 110px; padding: 12px; background: #f9fbff; color: #333; font-size: 14px; border-right: 1px solid #e8ebee; }
+        .value { flex: 1; padding: 12px; color: #333; font-size: 14px; text-align: right; }
+        
+        .score-card { margin: 15px 10px; border: 1px solid #dce4f2; border-radius: 8px; overflow: hidden; }
+        .card-head { background: #edf3ff; padding: 10px; text-align: center; font-weight: bold; font-size: 14px; }
+        .score-row { display: flex; padding: 12px; border-bottom: 1px solid #eee; align-items: center; }
+        .score-label { flex: 1; font-size: 14px; color: #333; }
+        .score-val { color: #1a569d; font-size: 16px; font-weight: bold; }
+        .total-val { color: #e4393c; font-size: 20px; font-weight: bold; }
+        
+        .footer-tip { padding: 15px; font-size: 12px; color: #999; line-height: 1.6; }
+    </style>
+</head>
+<body>
+<div class="mobile-container">
+    <div class="nav-header">中国教育考试网</div>
+    <div class="sub-nav">首页 > 成绩查询</div>
+
+    <div id="query-page">
+        <h2>全国大学英语四级考试(CET4)</h2>
+        <input type="text" id="stuName" placeholder="请输入姓名">
+        <input type="text" id="stuID" placeholder="请输入准考证号">
+        <button class="btn-blue" onclick="showResult()">查询</button>
+    </div>
+
+    <div id="result-page">
+        <div class="title-blue">全国大学英语四级考试(CET4)成绩详情</div>
+        <div class="info-group">
+            <div class="info-row"><div class="label">姓&nbsp;&nbsp;&nbsp;&nbsp;名</div><div class="value" id="res_name"></div></div>
+            <div class="info-row"><div class="label">证件号码</div><div class="value">42*************059</div></div>
+            <div class="info-row"><div class="label">学&nbsp;&nbsp;&nbsp;&nbsp;校</div><div class="value">武汉工程科技学院</div></div>
+            <div class="info-row"><div class="label">成绩报告单编号</div><div class="value">252142099000492</div></div>
+        </div>
+
+        <div class="score-card">
+            <div class="card-head">笔试成绩</div>
+            <div class="score-row">
+                <div class="score-label">准考证号</div>
+                <div class="value" style="text-align: right; padding:0;" id="res_id"></div>
+            </div>
+            <div class="score-row">
+                <div class="score-label">总&nbsp;&nbsp;&nbsp;&nbsp;分</div>
+                <div class="total-val">456</div>
+            </div>
+            <div class="score-row" style="padding-left: 40px;">
+                <div class="score-label">听&nbsp;&nbsp;&nbsp;力</div>
+                <div class="score-val">152</div>
+            </div>
+            <div class="score-row" style="padding-left: 40px;">
+                <div class="score-label">阅&nbsp;&nbsp;&nbsp;读</div>
+                <div class="score-val">158</div>
+            </div>
+            <div class="score-row" style="padding-left: 40px;">
+                <div class="score-label">写作和翻译</div>
+                <div class="score-val">146</div>
+            </div>
+        </div>
+        <div class="footer-tip">
+            您在报名期间已选择需要纸质成绩报告单，2月27日6时至3月1日17时可再次登录报名网站查询详情。
+        </div>
+    </div>
+</div>
+
+<script>
+    function showResult() {
+        const name = document.getElementById('stuName').value;
+        const id = document.getElementById('stuID').value;
+        
+        if(!name || !id) return alert("请完整输入姓名和准考证号");
+
+        // 切换显示
+        document.getElementById('query-page').style.display = 'none';
+        document.getElementById('result-page').style.display = 'block';
+        
+        // 填充数据
+        document.getElementById('res_name').innerText = name;
+        document.getElementById('res_id').innerText = id;
+    }
+</script>
+</body>
+</html>
